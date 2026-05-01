@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 721.549 739.741" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector" filter="url(#filter0_f_5005_5326)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M331.359 42.6424C408.79 47.7391 480.561 74.2742 539.935 124.385C605.977 180.123 663.673 247.915 676.087 333.586C690.391 432.306 679.238 541.484 610.872 613.937C541.303 687.666 432.449 703.869 331.359 698.924C235.61 694.241 136.991 663.529 77.8431 587.863C23.2075 517.969 42.957 422.356 45.7744 333.586C48.4492 249.306 34.504 155.087 93.4853 94.9985C152.691 34.682 247.151 37.0996 331.359 42.6424Z" fill="url(#paint0_radial_5005_5326)"/>
+</g>
+<defs>
+<filter id="filter0_f_5005_5326" x="5.53049e-07" y="-2.55629e-07" width="721.549" height="739.741" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur_5005_5326"/>
+</filter>
+<radialGradient id="paint0_radial_5005_5326" cx="0" cy="0" r="1" gradientTransform="matrix(-347.079 389.951 -380.303 -338.422 537.004 203.705)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#234400"/>
+<stop offset="0.5" stop-color="#234400"/>
+<stop offset="1" stop-color="#38620A"/>
+</radialGradient>
+</defs>
+</svg>

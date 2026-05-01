@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ambi</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+    body { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.55; }
+    code, pre { font-size: 0.875rem; background: #e2e8f0; padding: 0.125rem 0.35rem; border-radius: 4px; }
+    pre { padding: 0.85rem 1rem; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+    .ok { color: #15803d; }
+    .warn { color: #b45309; }
+    h1 { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; }
+    a { color: #0369a1; }
+    #status { margin: 1rem 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Ambi backend</h1>
+  <p>This deployment is mainly an <strong>API server</strong>. Root shows this page; data lives under <code>/api/…</code>. Figma itself does not render here—use the Figma app or build a separate frontend that calls your API.</p>
+  <p id="status" class="warn">Checking <code>/api/health</code>…</p>
+  <h2>Endpoints</h2>
+  <ul>
+    <li><a href="/api/health"><code>/api/health</code></a></li>
+    <li><code>GET /api/figma/files/:fileKey</code> (+ images, comments)</li>
+  </ul>
+  <pre id="raw"></pre>
+  <p><a href="/api/health">Health JSON →</a></p>
+<script>
+(async function () {
+  var el = document.getElementById("status");
+  var raw = document.getElementById("raw");
+  try {
+    var r = await fetch("/api/health", { headers: { Accept: "application/json" } });
+    var j = await r.json();
+    el.className = r.ok ? "ok" : "warn";
+    el.innerHTML =
+      "<strong>/api/health:</strong> " +
+      r.status +
+      " — server " +
+      (j.ok ? "OK." : "not OK.") +
+      (j.figma && j.figma.configured === false
+        ? ' Set <code>FIGMA_ACCESS_TOKEN</code> in your host.'
+        : "") +
+      (j.figma && j.figma.configured ? " Figma token configured." : "");
+    raw.textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    el.className = "warn";
+    el.textContent =
+      "Could not load /api/health. On Vercel, ensure <code>FIGMA_ACCESS_TOKEN</code> is set and the <code>/api/*</code> function deployed.";
+    raw.textContent = e && e.message ? String(e.message) : "";
+  }
+})();
+</script>
+</body>
+</html>
