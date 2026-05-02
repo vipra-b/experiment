@@ -1,4 +1,5 @@
 import { handle } from "hono/vercel";
-import { app } from "../src/app";
+import { ambiApp } from "../src/app-core.js";
 
-export default handle(app);
+/** Vercel serverless only: no `@hono/node-server` static middleware. */
+export default handle(ambiApp);
